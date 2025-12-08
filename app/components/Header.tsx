@@ -4,6 +4,7 @@ interface HeaderProps {
   show: boolean;
   profile: {
     name: string;
+    alias?: string;
     avatar: string;
     links: {
       twitter: string;
@@ -28,7 +29,12 @@ export default function Header({ show, profile }: HeaderProps) {
             height={40}
             className="rounded-full object-cover"
           />
-          <div className="text-lg font-bold">{profile.name}</div>
+          <div>
+            <div className="text-lg font-bold leading-tight">{profile.name}</div>
+            {profile.alias && (
+              <div className="text-xs text-[#666] leading-tight mt-0.5">{profile.alias}</div>
+            )}
+          </div>
         </div>
           <div className="flex items-center gap-4">
             <a

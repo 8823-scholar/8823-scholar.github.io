@@ -17,6 +17,7 @@ interface Project {
 
 interface Profile {
   name: string;
+  alias?: string;
   avatar: string;
   bio: string;
   links: {

@@ -16,6 +16,7 @@ interface Project {
 
 interface Profile {
   name: string;
+  alias?: string;
   avatar: string;
   bio: string;
   links: {
@@ -55,7 +56,10 @@ export default function Home() {
             height={120}
             className="rounded-full object-cover mx-auto mb-6"
           />
-          <h1 className="text-[32px] font-bold mb-4">{profile.name}</h1>
+          <h1 className="text-[32px] font-bold mb-2">{profile.name}</h1>
+          {profile.alias && (
+            <p className="text-[18px] text-[#666] mb-4">{profile.alias}</p>
+          )}
           <div className="flex justify-center items-center gap-4 mb-6">
             <a
               href={profile.links.twitter}
