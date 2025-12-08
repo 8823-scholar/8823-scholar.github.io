@@ -1,44 +1,170 @@
 [
   {
     "id": 1,
-    "title": "E-commerce Platform Migration",
-    "description": "レガシーなモノリシックECプラットフォームをRuby on RailsとGoを使用したマイクロサービスアーキテクチャに移行し、スケーラビリティとパフォーマンスを向上させました。",
-    "dateRange": "2023年1月 - 2023年3月",
-    "tags": ["Ruby", "Go"]
+    "title": "着メロサイト構築",
+    "description": "携帯電話向けの着メロ配信サイトを構築しました。",
+    "dateRange": "2005年3月 - 2005年5月",
+    "tags": ["PHP", "MySQL"]
   },
   {
     "id": 2,
-    "title": "Serverless Data Pipeline",
-    "description": "AWS Lambda、S3、DynamoDBを使用して、サーバーレスのデータ取り込みおよび処理パイプラインを設計および実装しました。",
-    "dateRange": "2023年4月 - 2023年6月",
-    "tags": ["AWS", "Terraform", "TypeScript"]
+    "title": "着メロサイト構築",
+    "description": "携帯電話向けの着メロ配信サイトを構築しました。",
+    "dateRange": "2005年6月 - 2005年8月",
+    "tags": ["PHP", "MySQL"]
   },
   {
     "id": 3,
-    "title": "Real-time Analytics Dashboard",
-    "description": "TypeScriptとReactを使用して、リアルタイムデータ可視化とビジネスインテリジェンスのためのインタラクティブな分析ダッシュボードを構築しました。",
-    "dateRange": "2023年7月 - 2023年9月",
-    "tags": ["TypeScript", "AWS"]
+    "title": "着うたサイト構築",
+    "description": "携帯電話向けの着うた配信サイトを構築しました。",
+    "dateRange": "2005年9月 - 2005年12月",
+    "tags": ["PHP", "MySQL"]
   },
   {
     "id": 4,
-    "title": "Infrastructure as Code Implementation",
-    "description": "Terraformを使用してAWSインフラストラクチャ全体をコード化し、デプロイメントプロセスを自動化し、環境の一貫性を確保しました。",
-    "dateRange": "2023年10月 - 現在",
-    "tags": ["Terraform", "AWS", "Go"]
+    "title": "携帯ECサイト構築",
+    "description": "携帯電話向けのECサイトを構築しました。",
+    "dateRange": "2006年1月 - 2006年3月",
+    "tags": ["PHP", "MySQL"]
   },
   {
     "id": 5,
-    "title": "Open Source Contribution",
-    "description": "人気のあるOSSプロジェクトに積極的に貢献し、バグ修正や新機能の実装を行いました。（カバー画像なしのOGP取得例）",
-    "url": "https://example.com",
-    "tags": ["Ruby", "TypeScript"]
+    "title": "着うたサイト構築",
+    "description": "携帯電話向けの着うた配信サイトを構築しました。",
+    "dateRange": "2006年4月 - 2006年8月",
+    "tags": ["PHP", "MySQL"]
   },
   {
     "id": 6,
-    "title": "Mobile App Backend",
-    "description": "GoとAWSを使用して、モバイルアプリ用の高速なバックエンドAPIを構築しました。",
-    "dateRange": "2024年1月 - 2024年3月",
-    "tags": ["Go", "AWS"]
+    "title": "就活サイト構築",
+    "description": "就職活動支援サイトを構築しました。",
+    "dateRange": "2006年9月 - 2009年12月",
+    "tags": ["PHP", "Ruby", "MySQL"]
+  },
+  {
+    "id": 7,
+    "title": "某ソーシャルゲーム開発",
+    "description": "ソーシャルゲームのバックエンド開発を担当しました。",
+    "dateRange": "2010年1月 - 2010年12月",
+    "tags": ["PHP", "MySQL"]
+  },
+  {
+    "id": 8,
+    "title": "某ソーシャルゲーム開発",
+    "description": "ソーシャルゲームの開発とディレクションを担当しました。",
+    "dateRange": "2011年1月 - 2014年12月",
+    "tags": ["PHP", "MySQL"]
+  },
+  {
+    "id": 9,
+    "title": "ソーシャルゲーム開発",
+    "description": "ソーシャルゲームの開発とディレクションを担当しました。",
+    "dateRange": "2012年1月 - 2013年2月",
+    "tags": ["PHP", "MySQL"]
+  },
+  {
+    "id": 10,
+    "title": "某ソーシャルゲーム開発",
+    "description": "Ruby on Railsを使用したソーシャルゲームの開発を担当しました。",
+    "dateRange": "2013年2月 - 2014年5月",
+    "tags": ["Ruby", "Ruby on Rails"]
+  },
+  {
+    "id": 11,
+    "title": "某PCブラウザゲーム開発",
+    "description": "Phalconフレームワークを使用したPCブラウザゲームの開発を担当しました。",
+    "dateRange": "2014年1月 - 2014年7月",
+    "tags": ["PHP", "Phalcon", "MySQL"]
+  },
+  {
+    "id": 12,
+    "title": "某ヒーローゲーム開発",
+    "description": "Unityを使用したヒーローゲームの開発とディレクションを担当しました。",
+    "dateRange": "2014年7月 - 2015年7月",
+    "tags": ["Unity"]
+  },
+  {
+    "id": 13,
+    "title": "某ソーシャルゲーム開発",
+    "description": "Laravelを使用したソーシャルゲームの開発、ディレクション、企画を担当しました。",
+    "dateRange": "2014年6月 - 2016年3月",
+    "tags": ["PHP", "MySQL", "Laravel"]
+  },
+  {
+    "id": 14,
+    "title": "某タクティクス系ゲーム開発",
+    "description": "UnityとRuby on Railsを使用したタクティクス系ゲームの開発を担当しました。",
+    "dateRange": "2016年3月 - 2016年7月",
+    "tags": ["Unity", "Ruby", "Ruby on Rails"]
+  },
+  {
+    "id": 15,
+    "title": "大学入試システム開発",
+    "description": "Laravelを使用した大学入試システムの開発を担当しました。",
+    "dateRange": "2016年8月 - 2016年11月",
+    "tags": ["PHP", "MySQL", "Laravel"]
+  },
+  {
+    "id": 16,
+    "title": "大手スーパーホームページ配信システム開発",
+    "description": "ReactとLaravelを使用した大手スーパーのホームページ配信システムの開発を担当しました。",
+    "dateRange": "2017年3月 - 2017年9月",
+    "tags": ["React", "Redux", "PHP", "Laravel"]
+  },
+  {
+    "id": 17,
+    "title": "某コミュニケーションサイト開発",
+    "description": "Ruby on RailsとReactを使用したコミュニケーションサイトの開発を担当しました。",
+    "dateRange": "2016年12月 - 2018年6月",
+    "tags": ["Ruby", "Ruby on Rails", "TypeScript", "React", "Redux"]
+  },
+  {
+    "id": 18,
+    "title": "プロジェクト管理ツール開発",
+    "description": "Ruby on RailsとReactを使用したプロジェクト管理ツールの開発を担当しました。",
+    "dateRange": "2018年6月 - 2019年4月",
+    "tags": ["Ruby on Rails", "TypeScript", "React", "Redux", "AWS"]
+  },
+  {
+    "id": 19,
+    "title": "映像管理サイト開発",
+    "description": "Ruby on RailsとVue.jsを使用した映像管理サイトの開発を担当しました。",
+    "dateRange": "2018年8月 - 2019年6月",
+    "tags": ["Ruby on Rails", "Vue.js", "AWS"]
+  },
+  {
+    "id": 20,
+    "title": "クラウドファウンディング保守",
+    "description": "Ruby on RailsとVue.jsを使用したクラウドファンディングサイトの保守を担当しました。",
+    "dateRange": "2018年12月 - 2019年6月",
+    "tags": ["Ruby on Rails", "Vue.js", "AWS"]
+  },
+  {
+    "id": 21,
+    "title": "就活サイト開発",
+    "description": "GoとReactを使用した就職活動支援サイトの開発を担当しました。",
+    "dateRange": "2019年4月 - 2023年3月",
+    "tags": ["Go", "TypeScript", "React", "Redux", "AWS"]
+  },
+  {
+    "id": 22,
+    "title": "麻雀コミュニケーションアプリ開発（個人開発）",
+    "description": "Ruby on RailsとNext.jsを使用した麻雀コミュニケーションアプリを個人開発しました。Kubernetesを使用したインフラ構築も担当しました。",
+    "dateRange": "2019年4月 - 2022年2月",
+    "tags": ["Ruby on Rails", "TypeScript", "React", "Redux", "Next.js", "AWS", "Kubernetes"]
+  },
+  {
+    "id": 23,
+    "title": "香水ECサイト開発",
+    "description": "Ruby on RailsとNext.jsを使用した香水ECサイトの開発を担当しました。",
+    "dateRange": "2022年3月 - 2025年4月",
+    "tags": ["Ruby on Rails", "TypeScript", "React", "Next.js", "AWS"]
+  },
+  {
+    "id": 24,
+    "title": "ECサイト開発",
+    "description": "Ruby on RailsとNext.jsを使用したECサイトの開発を担当しました。",
+    "dateRange": "2022年11月 - 2025年7月",
+    "tags": ["Ruby on Rails", "TypeScript", "React", "Next.js", "AWS"]
   }
 ]
