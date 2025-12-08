@@ -26,7 +26,27 @@ interface Profile {
 }
 
 const profile: Profile = profileData;
-const projects: Project[] = projectsData;
+
+// 案件を新しい順にソート（期間降順、ID降順）
+const projects: Project[] = [...projectsData].sort((a, b) => {
+  // dateRangeから終了年を抽出（例: "2005年3月 - 2005年5月" -> 2005）
+  const getEndYear = (dateRange?: string): number => {
+    if (!dateRange) return 0;
+    const match = dateRange.match(/(\d{4})年/);
+    return match ? parseInt(match[1]) : 0;
+  };
+
+  const endYearA = getEndYear(a.dateRange);
+  const endYearB = getEndYear(b.dateRange);
+
+  // 終了年で降順ソート
+  if (endYearA !== endYearB) {
+    return endYearB - endYearA;
+  }
+
+  // 終了年が同じ場合はIDで降順ソート
+  return b.id - a.id;
+});
 
 // 全スキルタグを抽出
 const allSkills = Array.from(
