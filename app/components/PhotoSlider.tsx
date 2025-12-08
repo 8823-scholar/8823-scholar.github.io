@@ -78,7 +78,7 @@ export default function PhotoSlider({ images }: PhotoSliderProps) {
 
   return (
     <>
-      <div className="w-full overflow-hidden bg-white pb-8">
+      <div className="w-full overflow-hidden bg-[#f8f9fa] pb-8">
         <div
           ref={scrollRef}
           className="flex gap-4 overflow-x-scroll scrollbar-hide px-4"
