@@ -13,8 +13,25 @@ interface ProjectCardProps {
 }
 
 export default function ProjectCard({ project }: ProjectCardProps) {
+  const coverImageContent = project.coverImage ? (
+    <img
+      src={project.coverImage}
+      alt={project.title}
+      className="w-full aspect-video object-cover"
+    />
+  ) : (
+    <div
+      className="w-full aspect-video flex items-center justify-center text-white text-lg font-bold"
+      style={{
+        background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+      }}
+    >
+      {project.title}
+    </div>
+  );
+
   return (
-    <div className="bg-white rounded-xl shadow-md overflow-hidden transition-all hover:-translate-y-2 hover:shadow-xl cursor-pointer">
+    <div className="bg-white rounded-xl shadow-md overflow-hidden transition-all hover:-translate-y-1 hover:shadow-xl cursor-pointer">
       {project.url ? (
         <a
           href={project.url}
@@ -22,19 +39,10 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           rel="noopener noreferrer"
           className="block"
         >
-          <div
-            className="w-full aspect-video flex items-center justify-center text-white text-lg font-bold"
-            style={{
-              background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-            }}
-          >
-            プロジェクト名
-          </div>
+          {coverImageContent}
         </a>
       ) : (
-        <div className="w-full aspect-video bg-[#e0e0e0] flex items-center justify-center text-[#999] text-sm">
-          Cover Image (16:9)
-        </div>
+        coverImageContent
       )}
       <div className="p-6">
         <h2 className="text-xl font-bold mb-3">{project.title}</h2>

@@ -94,12 +94,12 @@ export default function Home() {
             className="rounded-full object-cover mx-auto mb-6"
           />
           <h1 className="text-[32px] font-bold mb-4">{profile.name}</h1>
-          <div className="flex justify-center gap-4 mb-6">
+          <div className="flex justify-center items-center gap-4 mb-6">
             <a
               href={profile.links.twitter}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#8DB56D] text-[32px] hover:opacity-70 transition-opacity"
+              className="text-[#8DB56D] text-[32px] hover:opacity-70 transition-opacity leading-none"
             >
               𝕏
             </a>
@@ -131,6 +131,11 @@ export default function Home() {
       {/* スキルフィルター */}
       <div className="max-w-[1200px] mx-auto px-8 mb-10">
         <div className="flex justify-center gap-3 flex-wrap">
+          <SkillTag
+            skill="ALL"
+            isSelected={selectedSkill === null}
+            onClick={() => setSelectedSkill(null)}
+          />
           {allSkills.map((skill) => (
             <SkillTag
               key={skill}
