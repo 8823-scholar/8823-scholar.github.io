@@ -57,7 +57,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white">
       {/* プロフィールセクション */}
-      <section id="profile" className="bg-[#f8f9fa] py-20">
+      <section id="profile" className="bg-[#f8f9fa] pt-20 pb-8">
         <div className="max-w-[1200px] mx-auto px-8 text-center">
           <Image
             src={profile.avatar}

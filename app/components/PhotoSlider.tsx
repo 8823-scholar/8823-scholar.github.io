@@ -15,66 +15,104 @@ interface PhotoSliderProps {
 
 export default function PhotoSlider({ images }: PhotoSliderProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const [isPaused, setIsPaused] = useState(false);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   useEffect(() => {
     const scrollContainer = scrollRef.current;
-    if (!scrollContainer || isPaused) return;
+    if (!scrollContainer) return;
 
-    let animationFrameId: number;
-    let scrollPosition = 0;
-    const scrollSpeed = 0.5; // ピクセル/フレーム
+    const handleScroll = () => {
+      const scrollWidth = scrollContainer.scrollWidth / 2; // 半分が1セット
+      const scrollLeft = scrollContainer.scrollLeft;
 
-    const animate = () => {
-      if (scrollContainer) {
-        scrollPosition += scrollSpeed;
-        
-        // スクロール位置が半分を超えたらリセット（無限ループ）
-        if (scrollPosition >= scrollContainer.scrollWidth / 2) {
-          scrollPosition = 0;
-        }
-        
-        scrollContainer.scrollLeft = scrollPosition;
+      // 右端に到達したら最初に戻る
+      if (scrollLeft >= scrollWidth) {
+        scrollContainer.scrollLeft = scrollLeft - scrollWidth;
       }
-      animationFrameId = requestAnimationFrame(animate);
+      // 左端に到達したら最後に移動
+      else if (scrollLeft <= 0) {
+        scrollContainer.scrollLeft = scrollWidth;
+      }
     };
 
-    animationFrameId = requestAnimationFrame(animate);
+    scrollContainer.addEventListener("scroll", handleScroll);
+    
+    // 初期位置を中央に設定（無限スクロールのため）
+    scrollContainer.scrollLeft = scrollContainer.scrollWidth / 2;
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      scrollContainer.removeEventListener("scroll", handleScroll);
     };
-  }, [isPaused]);
+  }, []);
 
   // 画像を2回繰り返して無限スクロールを実現
   const duplicatedImages = [...images, ...images];
 
   return (
-    <div className="w-full overflow-hidden bg-[#f8f9fa] py-8">
-      <div
-        ref={scrollRef}
-        className="flex gap-4 overflow-x-hidden"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-        style={{ scrollBehavior: "auto" }}
-      >
-        {duplicatedImages.map((image, index) => (
-          <div
-            key={`${image.filename}-${index}`}
-            className="flex-shrink-0 relative"
-            style={{ width: "300px", height: "200px" }}
-          >
+    <>
+      <div className="w-full overflow-hidden bg-white pb-8">
+        <div
+          ref={scrollRef}
+          className="flex gap-4 overflow-x-scroll scrollbar-hide"
+          style={{ 
+            scrollBehavior: "smooth",
+            WebkitOverflowScrolling: "touch"
+          }}
+        >
+          {duplicatedImages.map((image, index) => (
+            <div
+              key={`${image.filename}-${index}`}
+              className="flex-shrink-0 relative cursor-pointer hover:opacity-90 transition-opacity"
+              style={{ width: "300px", height: "200px" }}
+              onClick={() => setSelectedImage(image.path)}
+            >
+              <Image
+                src={image.path}
+                alt={`Personal photo ${index + 1}`}
+                fill
+                className="object-cover rounded-lg"
+                sizes="300px"
+                quality={75}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* 画像拡大モーダル */}
+      {selectedImage && (
+        <div
+          className="fixed inset-0 bg-black bg-opacity-90 z-50 flex items-center justify-center p-4"
+          onClick={() => setSelectedImage(null)}
+        >
+          <div className="relative max-w-[90vw] max-h-[90vh] w-full h-full">
             <Image
-              src={image.path}
-              alt={`Personal photo ${index + 1}`}
+              src={selectedImage}
+              alt="Enlarged photo"
               fill
-              className="object-cover rounded-lg"
-              sizes="300px"
-              quality={75}
+              className="object-contain"
+              sizes="90vw"
+              quality={90}
             />
           </div>
-        ))}
-      </div>
-    </div>
+          <button
+            className="absolute top-4 right-4 text-white text-4xl hover:opacity-70 transition-opacity"
+            onClick={() => setSelectedImage(null)}
+          >
+            ×
+          </button>
+        </div>
+      )}
+
+      <style jsx global>{`
+        .scrollbar-hide::-webkit-scrollbar {
+          display: none;
+        }
+        .scrollbar-hide {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+        }
+      `}</style>
+    </>
   );
 }
