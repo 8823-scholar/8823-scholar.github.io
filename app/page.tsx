@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import profileData from "@/data/profile.json";
+import projectsData from "@/data/projects.json";
 
 interface Project {
   id: number;
@@ -13,58 +15,23 @@ interface Project {
   tags: string[];
 }
 
-const projects: Project[] = [
-  {
-    id: 1,
-    title: "E-commerce Platform Migration",
-    description:
-      "レガシーなモノリシックECプラットフォームをRuby on RailsとGoを使用したマイクロサービスアーキテクチャに移行し、スケーラビリティとパフォーマンスを向上させました。",
-    dateRange: "2023年1月 - 2023年3月",
-    tags: ["Ruby", "Go"],
-  },
-  {
-    id: 2,
-    title: "Serverless Data Pipeline",
-    description:
-      "AWS Lambda、S3、DynamoDBを使用して、サーバーレスのデータ取り込みおよび処理パイプラインを設計および実装しました。",
-    dateRange: "2023年4月 - 2023年6月",
-    tags: ["AWS", "Terraform", "TypeScript"],
-  },
-  {
-    id: 3,
-    title: "Real-time Analytics Dashboard",
-    description:
-      "TypeScriptとReactを使用して、リアルタイムデータ可視化とビジネスインテリジェンスのためのインタラクティブな分析ダッシュボードを構築しました。",
-    dateRange: "2023年7月 - 2023年9月",
-    tags: ["TypeScript", "AWS"],
-  },
-  {
-    id: 4,
-    title: "Infrastructure as Code Implementation",
-    description:
-      "Terraformを使用してAWSインフラストラクチャ全体をコード化し、デプロイメントプロセスを自動化し、環境の一貫性を確保しました。",
-    dateRange: "2023年10月 - 現在",
-    tags: ["Terraform", "AWS", "Go"],
-  },
-  {
-    id: 5,
-    title: "Open Source Contribution",
-    description:
-      "人気のあるOSSプロジェクトに積極的に貢献し、バグ修正や新機能の実装を行いました。（カバー画像なしのOGP取得例）",
-    url: "https://example.com",
-    tags: ["Ruby", "TypeScript"],
-  },
-  {
-    id: 6,
-    title: "Mobile App Backend",
-    description:
-      "GoとAWSを使用して、モバイルアプリ用の高速なバックエンドAPIを構築しました。",
-    dateRange: "2024年1月 - 2024年3月",
-    tags: ["Go", "AWS"],
-  },
-];
+interface Profile {
+  name: string;
+  avatar: string;
+  bio: string;
+  links: {
+    twitter: string;
+    github: string;
+  };
+}
 
-const allSkills = ["Ruby", "TypeScript", "Go", "AWS", "Terraform"];
+const profile: Profile = profileData;
+const projects: Project[] = projectsData;
+
+// 全スキルタグを抽出
+const allSkills = Array.from(
+  new Set(projects.flatMap((project) => project.tags))
+).sort();
 
 export default function Home() {
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
@@ -99,17 +66,17 @@ export default function Home() {
         <div className="max-w-[1200px] mx-auto px-8 py-4 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Image
-              src="/avatar.jpg"
+              src={profile.avatar}
               alt="Profile Avatar"
               width={40}
               height={40}
               className="rounded-full object-cover"
             />
-            <div className="text-lg font-bold">Engineer Name</div>
+            <div className="text-lg font-bold">{profile.name}</div>
           </div>
           <div className="flex gap-4">
             <a
-              href="https://twitter.com"
+              href={profile.links.twitter}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[#8DB56D] text-2xl hover:opacity-70 transition-opacity"
@@ -117,7 +84,7 @@ export default function Home() {
               𝕏
             </a>
             <a
-              href="https://github.com"
+              href={profile.links.github}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[#8DB56D] hover:opacity-70 transition-opacity"
@@ -139,16 +106,16 @@ export default function Home() {
       <section id="profile" className="bg-[#f8f9fa] py-20">
         <div className="max-w-[1200px] mx-auto px-8 text-center">
           <Image
-            src="/avatar.jpg"
+            src={profile.avatar}
             alt="Profile Avatar"
             width={120}
             height={120}
             className="rounded-full object-cover mx-auto mb-6"
           />
-          <h1 className="text-[32px] font-bold mb-4">Engineer Name</h1>
+          <h1 className="text-[32px] font-bold mb-4">{profile.name}</h1>
           <div className="flex justify-center gap-4 mb-6">
             <a
-              href="https://twitter.com"
+              href={profile.links.twitter}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[#8DB56D] text-[32px] hover:opacity-70 transition-opacity"
@@ -156,7 +123,7 @@ export default function Home() {
               𝕏
             </a>
             <a
-              href="https://github.com"
+              href={profile.links.github}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[#8DB56D] hover:opacity-70 transition-opacity"
@@ -172,7 +139,7 @@ export default function Home() {
             </a>
           </div>
           <p className="text-base leading-[1.5] text-[#555] text-left max-w-[800px] mx-auto">
-            経験豊富なソフトウェアエンジニア。バックエンド開発とクラウドインフラを専門とし、スケーラブルで効率的なシステムの構築とオープンソースプロジェクトへの貢献に情熱を注いでいます。複数の言語と技術に精通し、高品質なコードの提供と問題解決に重点を置いています。
+            {profile.bio}
           </p>
         </div>
       </section>

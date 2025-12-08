@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "title": "E-commerce Platform Migration",
+    "description": "レガシーなモノリシックECプラットフォームをRuby on RailsとGoを使用したマイクロサービスアーキテクチャに移行し、スケーラビリティとパフォーマンスを向上させました。",
+    "dateRange": "2023年1月 - 2023年3月",
+    "tags": ["Ruby", "Go"]
+  },
+  {
+    "id": 2,
+    "title": "Serverless Data Pipeline",
+    "description": "AWS Lambda、S3、DynamoDBを使用して、サーバーレスのデータ取り込みおよび処理パイプラインを設計および実装しました。",
+    "dateRange": "2023年4月 - 2023年6月",
+    "tags": ["AWS", "Terraform", "TypeScript"]
+  },
+  {
+    "id": 3,
+    "title": "Real-time Analytics Dashboard",
+    "description": "TypeScriptとReactを使用して、リアルタイムデータ可視化とビジネスインテリジェンスのためのインタラクティブな分析ダッシュボードを構築しました。",
+    "dateRange": "2023年7月 - 2023年9月",
+    "tags": ["TypeScript", "AWS"]
+  },
+  {
+    "id": 4,
+    "title": "Infrastructure as Code Implementation",
+    "description": "Terraformを使用してAWSインフラストラクチャ全体をコード化し、デプロイメントプロセスを自動化し、環境の一貫性を確保しました。",
+    "dateRange": "2023年10月 - 現在",
+    "tags": ["Terraform", "AWS", "Go"]
+  },
+  {
+    "id": 5,
+    "title": "Open Source Contribution",
+    "description": "人気のあるOSSプロジェクトに積極的に貢献し、バグ修正や新機能の実装を行いました。（カバー画像なしのOGP取得例）",
+    "url": "https://example.com",
+    "tags": ["Ruby", "TypeScript"]
+  },
+  {
+    "id": 6,
+    "title": "Mobile App Backend",
+    "description": "GoとAWSを使用して、モバイルアプリ用の高速なバックエンドAPIを構築しました。",
+    "dateRange": "2024年1月 - 2024年3月",
+    "tags": ["Go", "AWS"]
+  }
+]
