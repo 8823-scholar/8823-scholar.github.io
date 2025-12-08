@@ -1,159 +1,247 @@
 [
   {
-    "id": 1,
-    "title": "着メロサイト構築",
-    "description": "携帯電話向けの着メロ配信サイトを構築しました。",
-    "dateRange": "2005年",
-    "tags": ["PHP", "MySQL"]
-  },
-  {
-    "id": 2,
-    "title": "着メロサイト構築",
-    "description": "携帯電話向けの着メロ配信サイトを構築しました。",
-    "dateRange": "2005年",
-    "tags": ["PHP", "MySQL"]
-  },
-  {
-    "id": 3,
-    "title": "着うたサイト構築",
-    "description": "携帯電話向けの着うた配信サイトを構築しました。",
-    "dateRange": "2005年",
-    "tags": ["PHP", "MySQL"]
-  },
-  {
-    "id": 4,
-    "title": "携帯ECサイト構築",
-    "description": "携帯電話向けのECサイトを構築しました。",
-    "dateRange": "2006年",
-    "tags": ["PHP", "MySQL"]
-  },
-  {
-    "id": 5,
-    "title": "着うたサイト構築",
-    "description": "携帯電話向けの着うた配信サイトを構築しました。",
-    "dateRange": "2006年",
-    "tags": ["PHP", "MySQL"]
-  },
-  {
-    "id": 6,
-    "title": "就活サイト構築",
-    "description": "リニューアルリリース手前で絶賛炎上中だった就職活動支援サイト開発案件に参加。連泊を続けて気合いでなんとかする。",
-    "dateRange": "2006年 - 2009年",
-    "tags": ["PHP", "Ruby", "MySQL"]
-  },
-  {
-    "id": 7,
-    "title": "某ソーシャルゲーム開発",
-    "description": "ONE-UP株式会社様よりソーシャルゲームの開発案件を受託し、開発を行いました。",
-    "dateRange": "2010年",
-    "tags": ["PHP", "MySQL", "AWS"]
-  },
-  {
-    "id": 8,
-    "title": "某ソーシャルゲーム開発",
-    "description": "マーベラス株式会社様よりソーシャルゲームの開発案件を受託し、開発を行いました。",
-    "dateRange": "2011年 - 2014年",
-    "tags": ["PHP", "MySQL", "AWS"]
-  },
-  {
-    "id": 9,
-    "title": "ソーシャルゲーム開発コンサルティング",
-    "description": "マーベラス株式会社様より某ソーシャルゲームの開発に関するコンサルティング依頼があり、受託しました。",
-    "dateRange": "2012年 - 2013年",
-    "tags": ["PHP", "MySQL"]
-  },
-  {
-    "id": 12,
-    "title": "某ヒーローゲーム開発",
-    "description": "Unityを使用したヒーローゲームの開発とディレクションを担当しました。",
-    "dateRange": "2014年 - 2015年",
-    "tags": ["Unity"]
-  },
-  {
-    "id": 13,
-    "title": "某ソーシャルゲーム開発",
-    "description": "DMM様より、ソーシャルゲームの開発案件を受託。ゲーム企画からディレクション、開発まで全てを担当しました。",
-    "dateRange": "2014年 - 2016年",
-    "tags": ["PHP", "MySQL", "Laravel"]
-  },
-  {
-    "id": 14,
-    "title": "某タクティクス系ゲームのプロトタイプ開発",
-    "description": "某タクティクス系ゲームのプロトタイプ開発に参加しました。",
-    "dateRange": "2016年",
-    "tags": ["Unity", "Ruby", "Ruby on Rails"]
-  },
-  {
-    "id": 15,
-    "title": "大学入試システム開発",
-    "description": "某大学入試システムの開発を担当しました。",
-    "dateRange": "2016年",
-    "tags": ["PHP", "MySQL", "Laravel"]
-  },
-  {
-    "id": 16,
-    "title": "大手スーパーホームページ配信システム開発",
-    "description": "大手スーパーのホームページ配信システムの開発をお手伝いしました。",
-    "dateRange": "2017年",
-    "tags": ["React", "Redux", "PHP", "Laravel"]
-  },
-  {
-    "id": 17,
-    "title": "某HTML5ゲームプラットフォーム開発",
-    "description": "HTML5系のゲーム配信プラットフォームサイトの開発を担当しました。",
-    "dateRange": "2016年 - 2018年",
-    "tags": ["Ruby", "Ruby on Rails", "TypeScript", "React", "Redux", "AWS", "Terraform"]
-  },
-  {
-    "id": 20,
-    "title": "クラウドファウンディング保守",
-    "description": "某クラウドファンディングサイトの保守を担当しました。",
-    "dateRange": "2018年 - 2023年",
-    "tags": ["Ruby on Rails", "Vue.js", "AWS"]
-  },
-  {
-    "id": 21,
-    "title": "就活サイト開発",
-    "description": "GoとReactを使用した外資系企業向けの就職活動支援サイトの開発を担当しました。途中からNext.jsが導入されました。",
-    "dateRange": "2019年 - 2023年",
-    "tags": ["Go", "TypeScript", "React", "Redux", "Next.js", "AWS"]
-  },
-  {
-    "id": 22,
-    "title": "麻雀コミュニケーションアプリ開発",
-    "description": "麻雀の成績管理アプリを開発。リーグの作成から参加者の成績表示などを、個人から店舗向けに提供。",
-    "dateRange": "2019年 - 2022年",
-    "tags": ["Ruby", "Ruby on Rails", "TypeScript", "React", "Redux", "Next.js", "AWS", "Kubernetes", "Terraform", "個人開発"]
-  },
-  {
-    "id": 23,
     "title": "某香水ECサイト開発",
     "description": "某香水ECサイトの開発を担当しました。",
     "dateRange": "2022年 - 2025年",
-    "tags": ["Ruby", "Ruby on Rails", "TypeScript", "React", "Next.js", "AWS", "Terraform"]
+    "tags": [
+      "Ruby",
+      "Ruby on Rails",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "AWS",
+      "Terraform"
+    ]
   },
   {
-    "id": 24,
+    "title": "Q&Aコミュニケーションサイト開発",
+    "description": "Q&Aを主軸に置いたコミュニケーションサイトの開発を行いました。決済サービスからリジェクトをくらいサービスの提供を断念中だが、一旦練り直して再提供を画策中。",
+    "dateRange": "2023年 - 2025年",
+    "coverImage": "/toiny.png",
+    "tags": [
+      "Ruby",
+      "Ruby on Rails",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "AWS",
+      "Terraform",
+      "個人開発"
+    ]
+  },
+  {
+    "title": "警備ロボット制御クラウドシステム開発",
+    "description": "警備ロボットの制御クラウドシステムの開発を担当しました。",
+    "dateRange": "2024年 - 2025年",
+    "tags": [
+      "Go",
+      "TypeScript",
+      "React",
+      "AWS",
+      "Terraform"
+    ]
+  },
+  {
     "title": "コストコ専門ECサイト「SocToc」開発",
     "description": "株式会社WeCanDoIt様で、コストコ商品専門のECサイト「SocToc」をスタートからリリースまで開発をほぼ全て担当しました。",
     "dateRange": "2022年 - 2024年",
     "url": "https://soctoc.jp/",
     "coverImage": "/soctoc.png",
-    "tags": ["Ruby", "Ruby on Rails", "TypeScript", "React", "Next.js", "AWS", "Terraform"]
+    "tags": [
+      "Ruby",
+      "Ruby on Rails",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "AWS",
+      "Terraform"
+    ]
   },
   {
-    "id": 25,
-    "title": "Q&Aコミュニケーションサイト開発",
-    "description": "Q&Aを主軸に置いたコミュニケーションサイトの開発を行いました。決済サービスからリジェクトをくらいサービスの提供を断念中だが、一旦練り直して再提供を画策中。",
-    "dateRange": "2023年 - 2025年",
-    "coverImage": "/toiny.png",
-    "tags": ["Ruby", "Ruby on Rails", "TypeScript", "React", "Next.js", "AWS", "Terraform", "個人開発"]
+    "title": "クラウドファウンディング保守",
+    "description": "某クラウドファンディングサイトの保守を担当しました。",
+    "dateRange": "2018年 - 2023年",
+    "tags": [
+      "Ruby on Rails",
+      "Vue.js",
+      "AWS"
+    ]
   },
   {
-    "id": 26,
-    "title": "警備ロボット制御クラウドシステム開発",
-    "description": "警備ロボットの制御クラウドシステムの開発を担当しました。",
-    "dateRange": "2024年 - 2025年",
-    "tags": ["Go", "TypeScript", "React", "AWS", "Terraform"]
+    "title": "就活サイト開発",
+    "description": "GoとReactを使用した外資系企業向けの就職活動支援サイトの開発を担当しました。途中からNext.jsが導入されました。",
+    "dateRange": "2019年 - 2023年",
+    "tags": [
+      "Go",
+      "TypeScript",
+      "React",
+      "Redux",
+      "Next.js",
+      "AWS"
+    ]
+  },
+  {
+    "title": "麻雀コミュニケーションアプリ開発",
+    "description": "麻雀の成績管理アプリを開発。リーグの作成から参加者の成績表示などを、個人から店舗向けに提供。",
+    "dateRange": "2019年 - 2022年",
+    "tags": [
+      "Ruby",
+      "Ruby on Rails",
+      "TypeScript",
+      "React",
+      "Redux",
+      "Next.js",
+      "AWS",
+      "Kubernetes",
+      "Terraform",
+      "個人開発"
+    ]
+  },
+  {
+    "title": "某HTML5ゲームプラットフォーム開発",
+    "description": "HTML5系のゲーム配信プラットフォームサイトの開発を担当しました。",
+    "dateRange": "2016年 - 2018年",
+    "tags": [
+      "Ruby",
+      "Ruby on Rails",
+      "TypeScript",
+      "React",
+      "Redux",
+      "AWS",
+      "Terraform"
+    ]
+  },
+  {
+    "title": "大手スーパーホームページ配信システム開発",
+    "description": "大手スーパーのホームページ配信システムの開発をお手伝いしました。",
+    "dateRange": "2017年",
+    "tags": [
+      "React",
+      "Redux",
+      "PHP",
+      "Laravel"
+    ]
+  },
+  {
+    "title": "某ソーシャルゲーム開発",
+    "description": "DMM様より、ソーシャルゲームの開発案件を受託。ゲーム企画からディレクション、開発まで全てを担当しました。",
+    "dateRange": "2014年 - 2016年",
+    "tags": [
+      "PHP",
+      "MySQL",
+      "Laravel"
+    ]
+  },
+  {
+    "title": "某タクティクス系ゲームのプロトタイプ開発",
+    "description": "某タクティクス系ゲームのプロトタイプ開発に参加しました。",
+    "dateRange": "2016年",
+    "tags": [
+      "Unity",
+      "Ruby",
+      "Ruby on Rails"
+    ]
+  },
+  {
+    "title": "大学入試システム開発",
+    "description": "某大学入試システムの開発を担当しました。",
+    "dateRange": "2016年",
+    "tags": [
+      "PHP",
+      "MySQL",
+      "Laravel"
+    ]
+  },
+  {
+    "title": "某ヒーローゲーム開発",
+    "description": "Unityを使用したヒーローゲームの開発とディレクションを担当しました。",
+    "dateRange": "2014年 - 2015年",
+    "tags": [
+      "Unity"
+    ]
+  },
+  {
+    "title": "某ソーシャルゲーム開発",
+    "description": "マーベラス株式会社様よりソーシャルゲームの開発案件を受託し、開発を行いました。",
+    "dateRange": "2011年 - 2014年",
+    "tags": [
+      "PHP",
+      "MySQL",
+      "AWS"
+    ]
+  },
+  {
+    "title": "ソーシャルゲーム開発コンサルティング",
+    "description": "マーベラス株式会社様より某ソーシャルゲームの開発に関するコンサルティング依頼があり、受託しました。",
+    "dateRange": "2012年 - 2013年",
+    "tags": [
+      "PHP",
+      "MySQL"
+    ]
+  },
+  {
+    "title": "某ソーシャルゲーム開発",
+    "description": "ONE-UP株式会社様よりソーシャルゲームの開発案件を受託し、開発を行いました。",
+    "dateRange": "2010年",
+    "tags": [
+      "PHP",
+      "MySQL",
+      "AWS"
+    ]
+  },
+  {
+    "title": "就活サイト構築",
+    "description": "リニューアルリリース手前で絶賛炎上中だった就職活動支援サイト開発案件に参加。連泊を続けて気合いでなんとかする。",
+    "dateRange": "2006年 - 2009年",
+    "tags": [
+      "PHP",
+      "Ruby",
+      "MySQL"
+    ]
+  },
+  {
+    "title": "携帯ECサイト構築",
+    "description": "携帯電話向けのECサイトを構築しました。",
+    "dateRange": "2006年",
+    "tags": [
+      "PHP",
+      "MySQL"
+    ]
+  },
+  {
+    "title": "着うたサイト構築",
+    "description": "携帯電話向けの着うた配信サイトを構築しました。",
+    "dateRange": "2006年",
+    "tags": [
+      "PHP",
+      "MySQL"
+    ]
+  },
+  {
+    "title": "着メロサイト構築",
+    "description": "携帯電話向けの着メロ配信サイトを構築しました。",
+    "dateRange": "2005年",
+    "tags": [
+      "PHP",
+      "MySQL"
+    ]
+  },
+  {
+    "title": "着メロサイト構築",
+    "description": "携帯電話向けの着メロ配信サイトを構築しました。",
+    "dateRange": "2005年",
+    "tags": [
+      "PHP",
+      "MySQL"
+    ]
+  },
+  {
+    "title": "着うたサイト構築",
+    "description": "携帯電話向けの着うた配信サイトを構築しました。",
+    "dateRange": "2005年",
+    "tags": [
+      "PHP",
+      "MySQL"
+    ]
   }
 ]
