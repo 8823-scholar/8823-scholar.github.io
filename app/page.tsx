@@ -51,10 +51,15 @@ const projects: Project[] = [...projectsData].sort((a, b) => {
   return b.id - a.id;
 });
 
-// 全スキルタグを抽出
+// 全スキルタグを抽出（LaravelとReduxを除外、Terraformを追加）
 const allSkills = Array.from(
-  new Set(projects.flatMap((project) => project.tags))
-).sort();
+  new Set([
+    ...projects.flatMap((project) => project.tags),
+    "Terraform"
+  ])
+)
+  .filter((skill) => skill !== "Laravel" && skill !== "Redux")
+  .sort();
 
 export default function Home() {
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null);

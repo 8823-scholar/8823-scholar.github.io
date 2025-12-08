@@ -22,7 +22,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
   ) : null;
 
   return (
-    <div className="bg-white rounded-xl shadow-md overflow-hidden transition-all hover:-translate-y-1 hover:shadow-xl cursor-pointer">
+    <div className="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden transition-all hover:-translate-y-1 hover:shadow-xl cursor-pointer">
       {project.url ? (
         <a
           href={project.url}
