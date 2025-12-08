@@ -1,15 +1,13 @@
 [
   {
     "id": 22,
-    "title": "某香水ECサイト開発",
-    "description": "某香水ECサイトの開発を担当しました。",
-    "dateRange": "2022年 - 2025年",
+    "title": "警備ロボット制御クラウドシステム開発",
+    "description": "警備ロボットの制御クラウドシステムの開発を担当しました。",
+    "dateRange": "2024年 - 2025年",
     "tags": [
-      "Ruby",
-      "Ruby on Rails",
+      "Go",
       "TypeScript",
       "React",
-      "Next.js",
       "AWS",
       "Terraform"
     ]
@@ -33,24 +31,26 @@
   },
   {
     "id": 20,
-    "title": "警備ロボット制御クラウドシステム開発",
-    "description": "警備ロボットの制御クラウドシステムの開発を担当しました。",
-    "dateRange": "2024年 - 2025年",
+    "title": "コストコ専門ECサイト「SocToc」開発",
+    "description": "株式会社WeCanDoIt様で、コストコ商品専門のECサイト「SocToc」をスタートからリリースまで開発をほぼ全て担当しました。",
+    "dateRange": "2022年 - 2024年",
+    "url": "https://soctoc.jp/",
+    "coverImage": "/soctoc.png",
     "tags": [
-      "Go",
+      "Ruby",
+      "Ruby on Rails",
       "TypeScript",
       "React",
+      "Next.js",
       "AWS",
       "Terraform"
     ]
   },
   {
     "id": 19,
-    "title": "コストコ専門ECサイト「SocToc」開発",
-    "description": "株式会社WeCanDoIt様で、コストコ商品専門のECサイト「SocToc」をスタートからリリースまで開発をほぼ全て担当しました。",
-    "dateRange": "2022年 - 2024年",
-    "url": "https://soctoc.jp/",
-    "coverImage": "/soctoc.png",
+    "title": "某香水ECサイト開発",
+    "description": "某香水ECサイトの開発を担当しました。",
+    "dateRange": "2022年 - 2025年",
     "tags": [
       "Ruby",
       "Ruby on Rails",
