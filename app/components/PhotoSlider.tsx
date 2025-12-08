@@ -16,32 +16,60 @@ interface PhotoSliderProps {
 export default function PhotoSlider({ images }: PhotoSliderProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const isScrollingRef = useRef(false);
 
   useEffect(() => {
     const scrollContainer = scrollRef.current;
     if (!scrollContainer) return;
 
-    const handleScroll = () => {
-      const scrollWidth = scrollContainer.scrollWidth / 2; // 半分が1セット
-      const scrollLeft = scrollContainer.scrollLeft;
+    let scrollTimeout: NodeJS.Timeout;
 
-      // 右端に到達したら最初に戻る
-      if (scrollLeft >= scrollWidth) {
-        scrollContainer.scrollLeft = scrollLeft - scrollWidth;
-      }
-      // 左端に到達したら最後に移動
-      else if (scrollLeft <= 0) {
-        scrollContainer.scrollLeft = scrollWidth;
-      }
+    const handleScroll = () => {
+      // スクロール中のフラグをクリア
+      clearTimeout(scrollTimeout);
+      
+      // スクロールが止まってから処理を実行
+      scrollTimeout = setTimeout(() => {
+        if (isScrollingRef.current) return;
+        
+        const scrollWidth = scrollContainer.scrollWidth / 2; // 半分が1セット
+        const scrollLeft = scrollContainer.scrollLeft;
+        const containerWidth = scrollContainer.clientWidth;
+
+        // 右端付近に到達したら最初に戻る
+        if (scrollLeft + containerWidth >= scrollWidth * 2 - 10) {
+          isScrollingRef.current = true;
+          scrollContainer.scrollTo({
+            left: scrollLeft - scrollWidth,
+            behavior: "instant" as ScrollBehavior
+          });
+          setTimeout(() => {
+            isScrollingRef.current = false;
+          }, 50);
+        }
+        // 左端付近に到達したら最後に移動
+        else if (scrollLeft <= 10) {
+          isScrollingRef.current = true;
+          scrollContainer.scrollTo({
+            left: scrollLeft + scrollWidth,
+            behavior: "instant" as ScrollBehavior
+          });
+          setTimeout(() => {
+            isScrollingRef.current = false;
+          }, 50);
+        }
+      }, 150);
     };
 
     scrollContainer.addEventListener("scroll", handleScroll);
     
-    // 初期位置を中央に設定（無限スクロールのため）
-    scrollContainer.scrollLeft = scrollContainer.scrollWidth / 2;
+    // 初期位置を最初のセットの中央に設定
+    const scrollWidth = scrollContainer.scrollWidth / 2;
+    scrollContainer.scrollLeft = scrollWidth / 2;
 
     return () => {
       scrollContainer.removeEventListener("scroll", handleScroll);
+      clearTimeout(scrollTimeout);
     };
   }, []);
 
@@ -53,9 +81,8 @@ export default function PhotoSlider({ images }: PhotoSliderProps) {
       <div className="w-full overflow-hidden bg-white pb-8">
         <div
           ref={scrollRef}
-          className="flex gap-4 overflow-x-scroll scrollbar-hide"
+          className="flex gap-4 overflow-x-scroll scrollbar-hide px-4"
           style={{ 
-            scrollBehavior: "smooth",
             WebkitOverflowScrolling: "touch"
           }}
         >
