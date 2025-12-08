@@ -19,16 +19,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       alt={project.title}
       className="w-full aspect-video object-cover"
     />
-  ) : (
-    <div
-      className="w-full aspect-video flex items-center justify-center text-white text-lg font-bold"
-      style={{
-        background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-      }}
-    >
-      {project.title}
-    </div>
-  );
+  ) : null;
 
   return (
     <div className="bg-white rounded-xl shadow-md overflow-hidden transition-all hover:-translate-y-1 hover:shadow-xl cursor-pointer">

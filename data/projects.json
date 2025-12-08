@@ -70,13 +70,6 @@
     "tags": ["Ruby", "Ruby on Rails"]
   },
   {
-    "id": 11,
-    "title": "某PCブラウザゲーム開発",
-    "description": "Phalconフレームワークを使用したPCブラウザゲームの開発を担当しました。",
-    "dateRange": "2014年1月 - 2014年7月",
-    "tags": ["PHP", "Phalcon", "MySQL"]
-  },
-  {
     "id": 12,
     "title": "某ヒーローゲーム開発",
     "description": "Unityを使用したヒーローゲームの開発とディレクションを担当しました。",
