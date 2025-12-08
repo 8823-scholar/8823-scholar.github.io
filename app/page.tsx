@@ -1,14 +1,11 @@
-"use client";
-
-import { useState, useEffect } from "react";
 import Image from "next/image";
-import profileData from "@/data/profile.json";
-import projectsData from "@/data/projects.json";
-import Header from "./components/Header";
-import ProjectCard from "./components/ProjectCard";
-import SkillTag from "./components/SkillTag";
+import JSON5 from "json5";
+import { readFileSync } from "fs";
+import { join } from "path";
+import ProjectList from "./components/ProjectList";
 
 interface Project {
+  id: number;
   title: string;
   description: string;
   dateRange?: string;
@@ -27,49 +24,27 @@ interface Profile {
   };
 }
 
-const profile: Profile = profileData;
-
-// 案件を新しい順にソート（期間降順）
-// JSONファイル側で既にソート済みなので、そのまま使用
-const projects: Project[] = projectsData;
-
-// 全スキルタグを抽出（LaravelとReduxを除外、Terraformを追加）
-const allSkills = Array.from(
-  new Set([
-    ...projects.flatMap((project) => project.tags),
-    "Terraform"
-  ])
-)
-  .filter((skill) => skill !== "Laravel" && skill !== "Redux")
-  .sort();
-
 export default function Home() {
-  const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
-  const [showHeader, setShowHeader] = useState(false);
+  // JSON5ファイルを読み込み
+  const profileData: Profile = JSON5.parse(
+    readFileSync(join(process.cwd(), "data/profile.json5"), "utf-8")
+  );
+  const projectsData: Project[] = JSON5.parse(
+    readFileSync(join(process.cwd(), "data/projects.json5"), "utf-8")
+  );
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const profileSection = document.getElementById("profile");
-      if (profileSection) {
-        const profileBottom =
-          profileSection.offsetTop + profileSection.offsetHeight;
-        setShowHeader(window.scrollY > profileBottom);
-      }
-    };
+  const profile = profileData;
+  const projects = projectsData;
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const filteredProjects = selectedSkill
-    ? projects.filter((project) => project.tags.includes(selectedSkill))
-    : projects;
+  // 全スキルタグを抽出（LaravelとReduxを除外、Terraformを追加）
+  const allSkills = Array.from(
+    new Set([...projects.flatMap((project) => project.tags), "Terraform"])
+  )
+    .filter((skill) => skill !== "Laravel" && skill !== "Redux")
+    .sort();
 
   return (
     <div className="min-h-screen bg-white">
-      {/* 固定ヘッダー */}
-      <Header show={showHeader} profile={profile} />
-
       {/* プロフィールセクション */}
       <section id="profile" className="bg-[#f8f9fa] py-20">
         <div className="max-w-[1200px] mx-auto px-8 text-center">
@@ -112,38 +87,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 区切り線 */}
-      <div className="h-px bg-[#e0e0e0] mb-10"></div>
-
-      {/* スキルフィルター */}
-      <div className="max-w-[1200px] mx-auto px-8 mb-10">
-        <div className="flex justify-center gap-3 flex-wrap">
-          <SkillTag
-            skill="ALL"
-            isSelected={selectedSkill === null}
-            onClick={() => setSelectedSkill(null)}
-          />
-          {allSkills.map((skill) => (
-            <SkillTag
-              key={skill}
-              skill={skill}
-              isSelected={selectedSkill === skill}
-              onClick={() =>
-                setSelectedSkill(selectedSkill === skill ? null : skill)
-              }
-            />
-          ))}
-        </div>
-      </div>
-
-      {/* プロジェクトグリッド */}
-      <div className="max-w-[1200px] mx-auto px-8 pb-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
-        </div>
-      </div>
+      {/* プロジェクトリスト（クライアントコンポーネント） */}
+      <ProjectList projects={projects} allSkills={allSkills} profile={profile} />
     </div>
   );
 }
