@@ -146,6 +146,7 @@
     "title": "Q&Aコミュニケーションサイト開発",
     "description": "Q&Aを主軸に置いたコミュニケーションサイトの開発を行いました。決済サービスからリジェクトをくらいサービスの提供を断念中だが、一旦練り直して再提供を画策中。",
     "dateRange": "2023年 - 2025年",
+    "coverImage": "/toiny.png",
     "tags": ["Ruby", "Ruby on Rails", "TypeScript", "React", "Next.js", "AWS", "Terraform", "個人開発"]
   },
   {
