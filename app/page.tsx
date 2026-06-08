@@ -9,10 +9,12 @@ interface Project {
   id: number;
   title: string;
   description: string;
+  internalName?: string;
   dateRange?: string;
   url?: string;
   coverImage?: string;
   tags: string[];
+  comment?: string;
 }
 
 interface Profile {
