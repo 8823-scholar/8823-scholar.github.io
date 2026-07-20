@@ -1,5 +1,34 @@
 [
   {
+    "id": 26,
+    "title": "麻雀アプリ開発",
+    "description": "麻雀アプリを個人開発中。アプリ本体はFlutter + Flame、backendはGo、管理画面などはNext.jsで構築。",
+    "dateRange": "2026年 - 現在",
+    "tags": [
+      "Go",
+      "Flutter",
+      "Flame",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "個人開発"
+    ],
+    "comment": ""
+  },
+  {
+    "id": 25,
+    "title": "タスク管理ツール開発",
+    "description": "個人的なタスク管理ツールを自作中。Claude呼び出しを駆使して、自律的な実装からタスク管理、スケジュール管理までを行ってくれる。アプリはSwift、backendはGoで構築。",
+    "dateRange": "2026年 - 現在",
+    "tags": [
+      "Go",
+      "Swift",
+      "Claude",
+      "個人開発"
+    ],
+    "comment": "このアプリの開発自体も、このツール自身を使って進めている"
+  },
+  {
     "id": 24,
     "title": "商品比較サイト開発",
     "description": "商品比較サイトの開発を担当しました。",
@@ -16,7 +45,7 @@
       "AWS",
       "Terraform"
     ],
-    "comment": ""
+    "comment": "AIを活用して、商品紹介系のYouTube動画からの紹介商品の抽出やスクリーンショット撮影の自動化などを開発。backend・frontendを一貫して対応した。対象商品の多様さから来る評価軸の複雑さが悩ましかった"
   },
   {
     "id": 23,
