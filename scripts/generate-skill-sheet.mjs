@@ -49,6 +49,10 @@ const projects = JSON5.parse(
   await readFile(path.join(ROOT, "data", "projects.json5"), "utf8")
 ).map((p) => ({ ...p, ...(OVERRIDES[p.id] ?? {}) }));
 
+const profile = JSON5.parse(
+  await readFile(path.join(ROOT, "data", "profile.json5"), "utf8")
+);
+
 const years = projects.flatMap((p) =>
   [...p.dateRange.matchAll(/(\d{4})年/g)].map((m) => Number(m[1]))
 );
@@ -153,9 +157,28 @@ const html = `<!doctype html>
     padding-top: 1px;
   }
   .comment-body { color: #6b6b62; font-size: 9.5px; line-height: 1.7; }
+  .profile {
+    border: 1px solid #e2e5d2;
+    border-radius: 8px;
+    background: #f6f7ee;
+    padding: 14px 18px 13px;
+    margin-bottom: 22px;
+  }
+  .profile h2 {
+    color: #7c9457;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  .profile p { color: #5c5c54; line-height: 1.8; }
 </style>
 </head>
 <body>
+  <div class="profile">
+    <h2>自己紹介</h2>
+    <p>${escapeHtml(profile.bio)}</p>
+  </div>
   <div class="timeline">
     ${projects.map(entryHtml).join("\n")}
   </div>
