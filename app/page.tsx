@@ -15,6 +15,8 @@ interface Project {
   tags: string[];
   comment?: string;
   featured?: boolean;
+  video?: string;
+  videoPoster?: string;
 }
 
 interface PersonalImage {

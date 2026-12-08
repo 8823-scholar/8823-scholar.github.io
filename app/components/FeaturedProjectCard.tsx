@@ -7,6 +7,8 @@ interface FeaturedProjectCardProps {
     description: string;
     dateRange?: string;
     coverImage?: string;
+    video?: string;
+    videoPoster?: string;
     tags: string[];
     comment?: string;
   };
@@ -15,6 +17,17 @@ interface FeaturedProjectCardProps {
 export default function FeaturedProjectCard({ project }: FeaturedProjectCardProps) {
   return (
     <div className="bg-white rounded-xl shadow-md border-2 border-[#8DB56D] overflow-hidden">
+      {project.video && (
+        <video
+          src={project.video}
+          poster={project.videoPoster}
+          controls
+          muted
+          playsInline
+          preload="metadata"
+          className="w-full bg-black"
+        />
+      )}
       {project.coverImage && (
         <a href={project.coverImage} target="_blank" rel="noopener noreferrer" className="block bg-[#f7faf3]">
           <img

@@ -44,6 +44,8 @@
     "description": "複数の AI bot に仕事を割り振り、人は判断と承認だけをする開発・業務の基盤を自作。現在の本業の案件もこのツールで回している。設計・実装・運用すべて担当。\n・Claude・Codex・Grok・Antigravity の各モデルで動く bot を、案件ごとの窓・DM・スレッドで並行稼働させる\n・bot が自分でタスクを切り、看板（作業中・外部待ち・完了）に申告するので、進み具合を一目で追える\n・本番操作・外部への送信など危ない操作は、bot が確認のカードを出し、人が許可したときだけ動く\n・Slack・Gmail・カレンダー・GitHub などの出来事をきっかけに bot を起こす仕組みを構築\n・Go のサーバー + SwiftUI の Mac / iPhone アプリ。約 5 か月で 2,280 コミット、Go 約 18 万行・Swift 約 13 万行\n・このツール自身の開発も、このツールの bot が進めている（ドッグフーディング）",
     "dateRange": "2026年7月 - 現在",
     "coverImage": "/ai-orchestration.png",
+    "video": "/ai-orchestration-demo.mp4",
+    "videoPoster": "/ai-orchestration-demo-poster.jpg",
     "tags": [
       "Go",
       "Swift",
