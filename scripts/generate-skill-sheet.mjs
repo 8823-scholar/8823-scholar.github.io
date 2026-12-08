@@ -73,10 +73,8 @@ const featuredHtml = async (p) => {
           p.screenshots.map(async (src) => {
             const ext = path.extname(src).slice(1).toLowerCase();
             const mime = ext === "jpg" ? "jpeg" : ext;
-            const buf = await readFile(path.join(ROOT, "public", src));
-            // PNG の IHDR から縦横比を取り、高さがそろうよう幅を比で割り振る
-            const ratio = mime === "png" ? buf.readUInt32BE(16) / buf.readUInt32BE(20) : 16 / 9;
-            return `<div style="flex: ${ratio.toFixed(3)} 1 0"><img src="data:image/${mime};base64,${buf.toString("base64")}"></div>`;
+            const data = (await readFile(path.join(ROOT, "public", src))).toString("base64");
+            return `<img src="data:image/${mime};base64,${data}">`;
           })
         )
       ).join("")}</div>`
@@ -212,21 +210,21 @@ const html = `<!doctype html>
   .featured h3 { font-size: 14px; font-weight: 600; color: #34342e; }
   .featured-shots {
     display: flex;
-    gap: 5px;
+    justify-content: center;
+    gap: 10px;
     margin: 6px 0 4px;
   }
-  .featured-shots > div { min-width: 0; }
   .featured-shots img {
     display: block;
-    width: 100%;
+    height: 60mm;
     border: 1px solid #e2e5d2;
     border-radius: 6px;
   }
   .featured-range { margin-left: 10px; color: #7c9457; font-size: 10px; font-weight: normal; }
   .featured-image {
     display: block;
-    width: 100%;
-    margin: 10px 0 4px;
+    width: 70%;
+    margin: 10px auto 4px;
     border: 1px solid #e2e5d2;
     border-radius: 6px;
   }
