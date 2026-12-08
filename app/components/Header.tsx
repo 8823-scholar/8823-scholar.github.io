@@ -2,6 +2,7 @@ interface HeaderProps {
   show: boolean;
   profile: {
     name: string;
+    avatar: string;
   };
 }
 
@@ -14,9 +15,14 @@ export default function Header({ show, profile }: HeaderProps) {
     >
       <div className="max-w-[1200px] mx-auto px-8 py-4 flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <div className="w-10 h-10 rounded-full bg-[#8DB56D] text-white text-sm font-bold flex items-center justify-center">
-            {profile.name}
-          </div>
+          <img
+            src={profile.avatar}
+            alt=""
+            width={40}
+            height={40}
+            className="rounded-full object-cover border border-[#e0e0e0]"
+          />
+          <div className="text-lg font-bold leading-tight">{profile.name}</div>
         </div>
       </div>
     </header>

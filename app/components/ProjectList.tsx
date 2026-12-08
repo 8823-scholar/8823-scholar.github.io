@@ -23,6 +23,7 @@ interface Project {
 
 interface Profile {
   name: string;
+  avatar: string;
   bio: string;
 }
 

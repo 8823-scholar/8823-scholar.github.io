@@ -6,6 +6,7 @@ import { join } from "path";
 
 interface Profile {
   name: string;
+  avatar: string;
   bio: string;
 }
 

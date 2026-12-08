@@ -27,6 +27,7 @@ interface PersonalImage {
 
 interface Profile {
   name: string;
+  avatar: string;
   bio: string;
 }
 
@@ -58,9 +59,14 @@ export default function Home() {
       {/* プロフィールセクション */}
       <section id="profile" className="bg-[#f8f9fa] pt-20 pb-8">
         <div className="max-w-[1200px] mx-auto px-8 text-center">
-          <h1 className="w-[120px] h-[120px] rounded-full bg-[#8DB56D] text-white text-[40px] font-bold flex items-center justify-center mx-auto mb-6">
-            {profile.name}
-          </h1>
+          <img
+            src={profile.avatar}
+            alt=""
+            width={120}
+            height={120}
+            className="rounded-full object-cover mx-auto mb-4 border border-[#e0e0e0]"
+          />
+          <h1 className="text-[32px] font-bold mb-6">{profile.name}</h1>
           <p className="text-base leading-[1.5] text-[#555] text-left max-w-[800px] mx-auto">
             {profile.bio}
           </p>
