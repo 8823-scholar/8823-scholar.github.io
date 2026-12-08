@@ -21,13 +21,7 @@ interface Project {
 
 interface Profile {
   name: string;
-  alias?: string;
-  avatar: string;
   bio: string;
-  links: {
-    twitter: string;
-    github: string;
-  };
 }
 
 interface ProjectListProps {

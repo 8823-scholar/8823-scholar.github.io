@@ -6,13 +6,7 @@ import { join } from "path";
 
 interface Profile {
   name: string;
-  alias?: string;
-  avatar: string;
   bio: string;
-  links: {
-    twitter: string;
-    github: string;
-  };
 }
 
 // プロフィールデータを読み込み
@@ -21,9 +15,7 @@ const profileData: Profile = JSON5.parse(
 );
 
 // タイトルを動的に生成
-const title = profileData.alias 
-  ? `${profileData.name} ${profileData.alias}` 
-  : profileData.name;
+const title = profileData.name;
 
 export const metadata: Metadata = {
   title: title,

@@ -1,8 +1,8 @@
 /**
  * skill_sheet.pdf 生成スクリプト（タイムラインデザイン）
  *
- * data/projects.json5 を元に、個人特定情報（クライアント名・サービス名・URL 等)を
- * 除外した職務経歴書 PDF をリポジトリ直下に生成する。
+ * data/projects.json5 を元に、職務経歴書 PDF をリポジトリ直下に生成する。
+ * 経歴データは個人・客先を特定できる情報を含まない形で管理している。
  *
  * 使い方:
  *   node scripts/generate-skill-sheet.mjs
@@ -19,38 +19,12 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const OUTPUT = path.join(ROOT, "skill_sheet.pdf");
 
-// PDF では固有名詞（クライアント名・サービス名）を伏せるための上書き
-const OVERRIDES = {
-  20: {
-    title: "コストコ専門ECサイト開発",
-    description:
-      "コストコ商品専門のECサイトを立ち上げからリリースまでゼロイチで開発。ほぼ一人でバックエンド・フロントエンド・インフラを担当。\n・ゼロからリリースまで、ほぼ一人ですべての機能を実装\n・Rails + Next.jsのアプリとAWSインフラ（Terraform）を一通り構築\n・一般公開し、そこそこの利用があった",
-  },
-  21: {
-    comment:
-      "決済サービスのリジェクトにより提供を断念中。時間作れるタイミングでリベンジしたい",
-  },
-  13: {
-    description:
-      "ソーシャルゲームの開発案件を受託。企画・提案から制作・運用・クローズまで一貫して担当。\n・ゲームの企画・提案からディレクション、開発リードまで担当\n・リリース後の運用からクローズ（撤退）まで、ライフサイクル全体を経験",
-  },
-  9: {
-    description:
-      "ソーシャルゲームの開発案件を受託。ユーザー数は数十万規模。大規模アクセスを前提としたサーバーサイドを担当。\n・数十万ユーザー規模のソーシャルゲームを開発・運用\n・大量アクセスに対し、DB設計・キャッシュ・バッチ／非同期処理・スケールアウト・垂直／水平分割で対応",
-  },
-  8: {
-    description:
-      "某ソーシャルゲームの開発に関するコンサルティング依頼があり、受託しました。",
-  },
-  7: { description: "ソーシャルゲームの開発案件を受託し、開発を行いました。" },
-};
-
 const escapeHtml = (s) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 const projects = JSON5.parse(
   await readFile(path.join(ROOT, "data", "projects.json5"), "utf8")
-).map((p) => ({ ...p, ...(OVERRIDES[p.id] ?? {}) }));
+);
 
 const profile = JSON5.parse(
   await readFile(path.join(ROOT, "data", "profile.json5"), "utf8")
