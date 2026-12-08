@@ -24,7 +24,7 @@ const OVERRIDES = {
   20: {
     title: "コストコ専門ECサイト開発",
     description:
-      "コストコ商品専門のECサイトをスタートからリリースまで開発をほぼ全て担当しました。",
+      "コストコ商品専門のECサイトを立ち上げからリリースまでゼロイチで開発。ほぼ一人でバックエンド・フロントエンド・インフラを担当。\n・ゼロからリリースまで、ほぼ一人ですべての機能を実装\n・Rails + Next.jsのアプリとAWSインフラ（Terraform）を一通り構築\n・一般公開し、そこそこの利用があった",
   },
   21: {
     comment:
@@ -32,9 +32,12 @@ const OVERRIDES = {
   },
   13: {
     description:
-      "ソーシャルゲームの開発案件を受託。ゲーム企画からディレクション、開発まで全てを担当しました。",
+      "ソーシャルゲームの開発案件を受託。企画・提案から制作・運用・クローズまで一貫して担当。\n・ゲームの企画・提案からディレクション、開発リードまで担当\n・リリース後の運用からクローズ（撤退）まで、ライフサイクル全体を経験",
   },
-  9: { description: "ソーシャルゲームの開発案件を受託し、開発を行いました。" },
+  9: {
+    description:
+      "ソーシャルゲームの開発案件を受託。ユーザー数は数十万規模。大規模アクセスを前提としたサーバーサイドを担当。\n・数十万ユーザー規模のソーシャルゲームを開発・運用\n・大量アクセスに対し、DB設計・キャッシュ・バッチ／非同期処理・スケールアウト・垂直／水平分割で対応",
+  },
   8: {
     description:
       "某ソーシャルゲームの開発に関するコンサルティング依頼があり、受託しました。",
@@ -61,7 +64,10 @@ const maxYear = Math.max(...years);
 const totalYears = maxYear - minYear + 1;
 
 const entryHtml = (p) => {
-  const range = escapeHtml(p.dateRange.replace(/年/g, "")).replace("-", "-");
+  // 月まで分かる案件は「〇年〇月〜〇年〇月」表記（2行）、年のみの案件は従来どおり
+  const range = /月/.test(p.dateRange)
+    ? escapeHtml(p.dateRange).replace(/\s*-\s*/, "<br>〜")
+    : escapeHtml(p.dateRange.replace(/年/g, "")).replace("-", "-");
   const tags = p.tags
     .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
     .join("");
@@ -74,7 +80,7 @@ const entryHtml = (p) => {
       <div class="rail"><span class="dot"></span></div>
       <div class="card">
         <h3>${escapeHtml(p.title)}</h3>
-        <p class="desc">${escapeHtml(p.description)}</p>
+        <p class="desc">${escapeHtml(p.description).replace(/\n/g, "<br>")}</p>
         <div class="tags">${tags}</div>
         ${comment}
       </div>
