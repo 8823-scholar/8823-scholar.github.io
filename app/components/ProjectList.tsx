@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import ProjectCard from "./ProjectCard";
+import FeaturedProjectCard from "./FeaturedProjectCard";
 import SkillTag from "./SkillTag";
 import Header from "./Header";
 
@@ -15,6 +16,7 @@ interface Project {
   coverImage?: string;
   tags: string[];
   comment?: string;
+  featured?: boolean;
 }
 
 interface Profile {
@@ -59,6 +61,8 @@ export default function ProjectList({
   const filteredProjects = selectedSkill
     ? projects.filter((project) => project.tags.includes(selectedSkill))
     : projects;
+  const featuredProjects = filteredProjects.filter((project) => project.featured);
+  const regularProjects = filteredProjects.filter((project) => !project.featured);
 
   return (
     <>
@@ -91,8 +95,13 @@ export default function ProjectList({
 
       {/* プロジェクトグリッド */}
       <div className="max-w-[1200px] mx-auto px-8 pb-20">
+        {featuredProjects.map((project) => (
+          <div key={project.id} className="mb-10">
+            <FeaturedProjectCard project={project} />
+          </div>
+        ))}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((project) => (
+          {regularProjects.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
         </div>

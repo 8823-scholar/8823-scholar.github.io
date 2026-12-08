@@ -87,6 +87,33 @@ const entryHtml = (p) => {
     </div>`;
 };
 
+const featuredHtml = async (p) => {
+  const image = p.coverImage
+    ? `<img class="featured-image" src="data:image/png;base64,${(
+        await readFile(path.join(ROOT, "public", p.coverImage))
+      ).toString("base64")}">`
+    : "";
+  const tags = p.tags
+    .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
+    .join("");
+  const comment = p.comment
+    ? `<div class="comment"><span class="comment-label">ふりかえり</span><span class="comment-body">${escapeHtml(p.comment)}</span></div>`
+    : "";
+  return `
+    <div class="featured">
+      <h2>いま力を入れていること</h2>
+      <h3>${escapeHtml(p.title)}<span class="featured-range">${escapeHtml(p.dateRange)}</span></h3>
+      ${image}
+      <p class="desc">${escapeHtml(p.description).replace(/\n/g, "<br>")}</p>
+      <div class="tags">${tags}</div>
+      ${comment}
+    </div>`;
+};
+
+const featuredBlocks = (
+  await Promise.all(projects.filter((p) => p.featured).map(featuredHtml))
+).join("\n");
+
 const html = `<!doctype html>
 <html lang="ja">
 <head>
@@ -178,6 +205,30 @@ const html = `<!doctype html>
     margin-bottom: 6px;
   }
   .profile p { color: #5c5c54; line-height: 1.8; }
+  .featured {
+    border: 1.5px solid #a8c084;
+    border-radius: 8px;
+    background: #fbfbf4;
+    padding: 14px 18px 13px;
+    margin-bottom: 22px;
+    break-inside: avoid;
+  }
+  .featured h2 {
+    color: #7c9457;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  .featured h3 { font-size: 14px; font-weight: 600; color: #34342e; }
+  .featured-range { margin-left: 10px; color: #7c9457; font-size: 10px; font-weight: normal; }
+  .featured-image {
+    display: block;
+    width: 100%;
+    margin: 10px 0 4px;
+    border: 1px solid #e2e5d2;
+    border-radius: 6px;
+  }
 </style>
 </head>
 <body>
@@ -185,8 +236,9 @@ const html = `<!doctype html>
     <h2>自己紹介</h2>
     <p>${escapeHtml(profile.bio)}</p>
   </div>
+  ${featuredBlocks}
   <div class="timeline">
-    ${projects.map(entryHtml).join("\n")}
+    ${projects.filter((p) => !p.featured).map(entryHtml).join("\n")}
   </div>
 </body>
 </html>`;

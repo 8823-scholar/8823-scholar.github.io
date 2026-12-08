@@ -15,6 +15,7 @@ interface Project {
   coverImage?: string;
   tags: string[];
   comment?: string;
+  featured?: boolean;
 }
 
 interface Profile {
