@@ -2,6 +2,7 @@ import JSON5 from "json5";
 import { readFileSync } from "fs";
 import { join } from "path";
 import ProjectList from "./components/ProjectList";
+import PhotoSlider from "./components/PhotoSlider";
 
 interface Project {
   id: number;
@@ -16,6 +17,12 @@ interface Project {
   featured?: boolean;
 }
 
+interface PersonalImage {
+  filename: string;
+  path: string;
+  dateTaken: string;
+}
+
 interface Profile {
   name: string;
   bio: string;
@@ -28,6 +35,10 @@ export default function Home() {
   );
   const projectsData: Project[] = JSON5.parse(
     readFileSync(join(process.cwd(), "data/projects.json5"), "utf-8")
+  );
+
+  const personalImagesData: PersonalImage[] = JSON.parse(
+    readFileSync(join(process.cwd(), "data/personal_images.json"), "utf-8")
   );
 
   const profile = profileData;
@@ -53,6 +64,9 @@ export default function Home() {
           </p>
         </div>
       </section>
+
+      {/* 個人写真スライダー */}
+      <PhotoSlider images={personalImagesData} />
 
       {/* プロジェクトリスト（クライアントコンポーネント） */}
       <ProjectList projects={projects} allSkills={allSkills} profile={profile} />
