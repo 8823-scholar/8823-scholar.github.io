@@ -47,10 +47,10 @@
     "video": "/ai-orchestration-demo.mp4",
     "videoPoster": "/ai-orchestration-demo-poster.jpg",
     "screenshots": [
-      "/screenshots/01_window.jpg",
-      "/screenshots/03_whiteboard.jpg",
-      "/screenshots/04_kanban.jpg",
-      "/screenshots/05_inbox.jpg"
+      "/screenshots/01_window.png",
+      "/screenshots/02_whiteboard.png",
+      "/screenshots/03_kanban.png",
+      "/screenshots/04_inbox.png"
     ],
     "tags": [
       "Go",

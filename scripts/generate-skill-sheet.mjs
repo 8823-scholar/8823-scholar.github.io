@@ -73,8 +73,10 @@ const featuredHtml = async (p) => {
           p.screenshots.map(async (src) => {
             const ext = path.extname(src).slice(1).toLowerCase();
             const mime = ext === "jpg" ? "jpeg" : ext;
-            const data = (await readFile(path.join(ROOT, "public", src))).toString("base64");
-            return `<img src="data:image/${mime};base64,${data}">`;
+            const buf = await readFile(path.join(ROOT, "public", src));
+            // PNG の IHDR から縦横比を取り、高さがそろうよう幅を比で割り振る
+            const ratio = mime === "png" ? buf.readUInt32BE(16) / buf.readUInt32BE(20) : 16 / 9;
+            return `<div style="flex: ${ratio.toFixed(3)} 1 0"><img src="data:image/${mime};base64,${buf.toString("base64")}"></div>`;
           })
         )
       ).join("")}</div>`
@@ -209,12 +211,13 @@ const html = `<!doctype html>
   }
   .featured h3 { font-size: 14px; font-weight: 600; color: #34342e; }
   .featured-shots {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    display: flex;
     gap: 5px;
     margin: 6px 0 4px;
   }
+  .featured-shots > div { min-width: 0; }
   .featured-shots img {
+    display: block;
     width: 100%;
     border: 1px solid #e2e5d2;
     border-radius: 6px;
