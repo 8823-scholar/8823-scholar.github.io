@@ -20,6 +20,11 @@ const skillIcons: Record<string, string> = {
   React: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
   Ruby: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ruby/ruby-original.svg",
   Terraform: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg",
+  "Claude Code": "/icons/claude.svg",
+  Codex: "/icons/codex.svg",
+  Grok: "/icons/grok.svg",
+  Antigravity: "/icons/antigravity.svg",
+  MCP: "/icons/mcp.svg",
 };
 
 export default function SkillTag({
