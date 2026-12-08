@@ -67,6 +67,18 @@ const featuredHtml = async (p) => {
         await readFile(path.join(ROOT, "public", p.coverImage))
       ).toString("base64")}">`
     : "";
+  const screenshots = p.screenshots?.length
+    ? `<div class="featured-shots">${(
+        await Promise.all(
+          p.screenshots.map(async (src) => {
+            const ext = path.extname(src).slice(1).toLowerCase();
+            const mime = ext === "jpg" ? "jpeg" : ext;
+            const data = (await readFile(path.join(ROOT, "public", src))).toString("base64");
+            return `<img src="data:image/${mime};base64,${data}">`;
+          })
+        )
+      ).join("")}</div>`
+    : "";
   const tags = p.tags
     .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
     .join("");
@@ -78,6 +90,7 @@ const featuredHtml = async (p) => {
       <h2>いま力を入れていること</h2>
       <h3>${escapeHtml(p.title)}<span class="featured-range">${escapeHtml(p.dateRange)}</span></h3>
       ${image}
+      ${screenshots}
       <p class="desc">${escapeHtml(p.description).replace(/\n/g, "<br>")}</p>
       <div class="tags">${tags}</div>
       ${comment}
@@ -195,6 +208,17 @@ const html = `<!doctype html>
     margin-bottom: 6px;
   }
   .featured h3 { font-size: 14px; font-weight: 600; color: #34342e; }
+  .featured-shots {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    margin: 6px 0 4px;
+  }
+  .featured-shots img {
+    width: 100%;
+    border: 1px solid #e2e5d2;
+    border-radius: 6px;
+  }
   .featured-range { margin-left: 10px; color: #7c9457; font-size: 10px; font-weight: normal; }
   .featured-image {
     display: block;

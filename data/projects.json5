@@ -46,6 +46,12 @@
     "coverImage": "/ai-orchestration.png",
     "video": "/ai-orchestration-demo.mp4",
     "videoPoster": "/ai-orchestration-demo-poster.jpg",
+    "screenshots": [
+      "/screenshots/01_window.jpg",
+      "/screenshots/03_whiteboard.jpg",
+      "/screenshots/04_kanban.jpg",
+      "/screenshots/05_inbox.jpg"
+    ],
     "tags": [
       "Go",
       "Swift",
